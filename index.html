@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Raíz – Cocina de Autor · Guadalajara</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#F5F0E8;--warm:#FAF6EF;--dark:#1A1410;--charcoal:#2C2420;
+  --terracota:#C4603A;--terra-dim:#8B3F22;--sage:#7A8C6E;--gold:#D4A853;
+  --muted:#8C7B6E;--soft:#EDE8DF;--card:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Mulish',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;cursor:default}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{width:10px;height:10px;background:var(--terracota);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,opacity 0.2s}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(196,96,58,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;transition:all 0.5s}
+nav.scrolled{background:rgba(245,240,232,0.95);backdrop-filter:blur(12px);padding:1rem 3rem;border-bottom:1px solid rgba(196,96,58,0.12)}
+nav.solid{background:rgba(245,240,232,0.97);backdrop-filter:blur(12px);padding:1rem 3rem;border-bottom:1px solid rgba(196,96,58,0.12)}
+.logo{font-family:'Libre Baskerville',serif;font-size:1.3rem;letter-spacing:0.08em;color:var(--dark);cursor:pointer}
+.logo span{color:var(--terracota);font-style:italic}
+nav ul{display:flex;gap:0;list-style:none}
+nav ul li a{text-decoration:none;font-size:0.72rem;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;transition:all 0.2s;padding:0.5rem 0.9rem;display:block;position:relative}
+nav ul li a::after{content:'';position:absolute;bottom:0;left:0.9rem;right:0.9rem;height:1px;background:var(--terracota);transform:scaleX(0);transition:transform 0.25s}
+nav ul li a:hover{color:var(--terracota)}
+nav ul li a.active{color:var(--terracota)}
+nav ul li a.active::after{transform:scaleX(1)}
+.nav-res{background:var(--terracota);color:var(--cream)!important;padding:0.6rem 1.4rem;border-radius:2px;font-size:0.7rem!important;letter-spacing:0.15em;margin-left:0.5rem;transition:background 0.2s!important}
+.nav-res:hover{background:var(--terra-dim)!important}
+.nav-res::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:1.5px;background:var(--dark);transition:all 0.3s;display:block}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--warm);z-index:250;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Libre Baskerville',serif;font-size:2rem;color:var(--dark);text-decoration:none;transition:color 0.2s}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--terracota)}
+.mm-res{background:var(--terracota);color:var(--cream)!important;padding:0.8rem 2.5rem;font-size:1rem!important;font-family:'Mulish',sans-serif!important;letter-spacing:0.15em}
+
+/* ── VIEWS ── */
+.view{display:none;opacity:0;transition:opacity 0.45s}
+.view.active{display:block;opacity:1}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-left{position:relative;background:var(--charcoal);display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem;overflow:hidden}
+.hero-left-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80') center/cover;filter:brightness(0.22);z-index:0}
+.hero-left-content{position:relative;z-index:1}
+.hero-eyebrow{display:flex;align-items:center;gap:0.8rem;font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--terracota);margin-bottom:2rem}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--terracota)}
+.hero-title{font-family:'Libre Baskerville',serif;font-size:4.5rem;line-height:1.05;color:var(--cream);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:0.92rem;color:rgba(245,240,232,0.6);line-height:1.9;font-weight:300;max-width:360px;margin-bottom:3rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-terra{display:inline-block;background:var(--terracota);color:var(--cream);padding:1rem 2rem;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:background 0.2s;cursor:pointer;border:none;font-family:'Mulish',sans-serif}
+.btn-terra:hover{background:var(--terra-dim)}
+.btn-outline-light{display:inline-block;border:1px solid rgba(245,240,232,0.35);color:rgba(245,240,232,0.8);padding:1rem 2rem;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;cursor:pointer;background:none;font-family:'Mulish',sans-serif}
+.btn-outline-light:hover{border-color:var(--cream);color:var(--cream)}
+.hero-badge{position:absolute;bottom:3rem;left:4rem;z-index:1;display:flex;align-items:center;gap:1rem}
+.hero-badge-line{width:30px;height:1px;background:var(--terracota)}
+.hero-badge-text{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.45)}
+.hero-right{display:grid;grid-template-rows:1fr 1fr;gap:0}
+.hero-img-top{overflow:hidden}
+.hero-img-top img,.hero-img-bot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s}
+.hero-img-top:hover img,.hero-img-bot:hover img{transform:scale(1.04)}
+.hero-img-bot{overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.hero-img-bot-sm{overflow:hidden}
+.hero-img-bot-sm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s}
+.hero-img-bot-sm:hover img{transform:scale(1.04)}
+.hero-scroll{position:absolute;bottom:2rem;right:3rem;z-index:4;writing-mode:vertical-rl;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(245,240,232,0.3);display:flex;align-items:center;gap:0.8rem}
+.hero-scroll::after{content:'';width:1px;height:40px;background:linear-gradient(to bottom,var(--terracota),transparent)}
+
+/* ── STRIP ── */
+.strip{background:var(--terracota);padding:1rem 3rem;display:flex;justify-content:center;gap:3.5rem;flex-wrap:wrap;overflow:hidden}
+.strip-item{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(245,240,232,0.7);display:flex;align-items:center;gap:0.6rem;white-space:nowrap}
+.strip-item::before{content:'◆';font-size:0.4rem;color:rgba(245,240,232,0.4)}
+
+/* ── SEC HELPERS ── */
+.sec-tag{font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--terracota);display:flex;align-items:center;gap:0.7rem;margin-bottom:1rem}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--terracota)}
+.sec-title{font-family:'Libre Baskerville',serif;font-size:2.6rem;line-height:1.15;color:var(--dark)}
+.sec-title em{font-style:italic;color:var(--terracota)}
+.fi{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease}
+.fi.on{opacity:1;transform:translateY(0)}
+.btn-outline-dark{display:inline-block;border:1px solid var(--dark);color:var(--dark);padding:0.85rem 2rem;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;cursor:pointer;background:none;font-family:'Mulish',sans-serif}
+.btn-outline-dark:hover{background:var(--dark);color:var(--cream)}
+
+/* ── HOME CARDS ── */
+.home-intro{padding:5rem 3rem;background:var(--warm);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.home-intro-body{font-size:0.92rem;color:var(--muted);line-height:1.95;font-weight:300;margin:1.5rem 0 2.5rem}
+.home-intro-img{position:relative}
+.home-intro-img img{width:100%;height:420px;object-fit:cover;display:block}
+.home-intro-img-tag{position:absolute;bottom:-1.5rem;left:-1.5rem;background:var(--terracota);color:var(--cream);padding:1.2rem 1.8rem;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase}
+.home-intro-img-tag strong{display:block;font-family:'Libre Baskerville',serif;font-size:1.4rem;letter-spacing:0;margin-bottom:0.2rem}
+
+.home-features{padding:4rem 3rem;background:var(--soft);display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(196,96,58,0.12)}
+.hf{padding:2.5rem 2rem;border-right:1px solid rgba(196,96,58,0.12);cursor:pointer;transition:background 0.25s}
+.hf:last-child{border-right:none}
+.hf:hover{background:var(--warm)}
+.hf-icon{font-size:1.6rem;margin-bottom:1.2rem;display:block}
+.hf-title{font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--dark);margin-bottom:0.5rem}
+.hf-desc{font-size:0.78rem;color:var(--muted);line-height:1.6;font-weight:300}
+.hf-link{display:inline-block;margin-top:1rem;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracota)}
+
+.home-dishes{padding:5rem 3rem;background:var(--cream)}
+.home-dishes-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.dishes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.dish-card{cursor:pointer}
+.dish-card-img{overflow:hidden;height:260px;margin-bottom:1rem}
+.dish-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;display:block;filter:brightness(0.92)}
+.dish-card:hover .dish-card-img img{transform:scale(1.06);filter:brightness(1)}
+.dish-card-cat{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracota);margin-bottom:0.4rem}
+.dish-card-name{font-family:'Libre Baskerville',serif;font-size:1.2rem;color:var(--dark);margin-bottom:0.3rem}
+.dish-card-desc{font-size:0.78rem;color:var(--muted);line-height:1.6;font-weight:300}
+
+.home-quote{padding:6rem 3rem;background:var(--charcoal);text-align:center;position:relative;overflow:hidden}
+.home-quote::before{content:'"';position:absolute;top:-2rem;left:50%;transform:translateX(-50%);font-family:'Libre Baskerville',serif;font-size:20rem;color:rgba(196,96,58,0.05);line-height:1;pointer-events:none}
+.hq-text{font-family:'Libre Baskerville',serif;font-size:2.2rem;font-style:italic;color:var(--cream);max-width:700px;margin:0 auto 1.5rem;line-height:1.4;position:relative;z-index:1}
+.hq-text span{color:var(--gold)}
+.hq-author{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracota);position:relative;z-index:1}
+
+.home-test{padding:5rem 3rem;background:var(--warm)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.tc{background:var(--cream);border:1px solid rgba(196,96,58,0.1);padding:2rem;transition:border-color 0.2s}
+.tc:hover{border-color:rgba(196,96,58,0.3)}
+.tc-stars{color:var(--terracota);font-size:0.82rem;margin-bottom:1rem;letter-spacing:0.1em}
+.tc-text{font-size:0.84rem;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:1.2rem;font-weight:300}
+.tc-author{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dark);font-weight:600}
+.tc-via{font-size:0.65rem;color:var(--muted);margin-top:0.2rem}
+
+/* ── PAGE HEADER ── */
+.page-header{position:relative;height:360px;overflow:hidden;display:flex;align-items:flex-end;padding:3rem}
+.ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.28)}
+.ph-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,20,16,0.95) 0%,rgba(26,20,16,0.2) 100%)}
+.ph-content{position:relative;z-index:1}
+.ph-tag{font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--terracota);display:flex;align-items:center;gap:0.7rem;margin-bottom:0.8rem}
+.ph-tag::before{content:'';width:18px;height:1px;background:var(--terracota)}
+.ph-title{font-family:'Libre Baskerville',serif;font-size:3.2rem;color:var(--cream);line-height:1}
+.ph-title em{font-style:italic;color:var(--gold)}
+
+/* ── MENÚ VIEW ── */
+.menu-intro{padding:4rem 3rem 2rem;background:var(--warm);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem}
+.menu-intro-text p{font-size:0.9rem;color:var(--muted);line-height:1.8;max-width:500px;margin-top:1rem;font-weight:300}
+.menu-cats{display:flex;gap:0.6rem;flex-wrap:wrap}
+.mc{background:var(--soft);border:1px solid rgba(196,96,58,0.15);color:var(--muted);padding:0.5rem 1.2rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;font-family:'Mulish',sans-serif}
+.mc:hover,.mc.active{background:var(--terracota);border-color:var(--terracota);color:var(--cream)}
+.menu-sections{padding:2rem 3rem 5rem;background:var(--warm)}
+.menu-section{margin-bottom:3.5rem}
+.menu-section-title{font-family:'Libre Baskerville',serif;font-size:1.5rem;color:var(--dark);margin-bottom:0.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(196,96,58,0.15)}
+.menu-section-sub{font-size:0.75rem;color:var(--terracota);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;margin-top:-0.3rem}
+.menu-items{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.mi{display:flex;justify-content:space-between;align-items:start;padding:1.2rem 0;border-bottom:1px solid rgba(196,96,58,0.08);gap:1rem}
+.mi:last-child{border-bottom:none}
+.mi-info{flex:1}
+.mi-name{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--dark);margin-bottom:0.25rem}
+.mi-desc{font-size:0.77rem;color:var(--muted);line-height:1.6;font-weight:300}
+.mi-tags{display:flex;gap:0.4rem;margin-top:0.4rem}
+.mi-tag{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;background:rgba(196,96,58,0.08);color:var(--terracota);padding:0.15rem 0.5rem}
+.mi-price{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--terracota);white-space:nowrap;flex-shrink:0}
+
+/* ── NOSOTROS VIEW ── */
+.nos-story{padding:5rem 3rem;background:var(--warm);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.nos-body{font-size:0.9rem;color:var(--muted);line-height:1.95;font-weight:300;margin:1.5rem 0 2rem}
+.nos-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 240px;gap:0.6rem}
+.nm-main{grid-row:span 2;overflow:hidden}
+.nm-sm{overflow:hidden}
+.nm-main img,.nm-sm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s}
+.nm-main:hover img,.nm-sm:hover img{transform:scale(1.04)}
+.nos-values{padding:4rem 3rem;background:var(--soft);display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(196,96,58,0.1)}
+.nv{padding:2.5rem 2rem;border-right:1px solid rgba(196,96,58,0.1)}
+.nv:last-child{border-right:none}
+.nv-num{font-family:'Libre Baskerville',serif;font-size:3rem;color:rgba(196,96,58,0.15);line-height:1;margin-bottom:0.5rem}
+.nv-title{font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--dark);margin-bottom:0.5rem}
+.nv-body{font-size:0.78rem;color:var(--muted);line-height:1.7;font-weight:300}
+.nos-chef{padding:5rem 3rem;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.chef-img{position:relative}
+.chef-img img{width:100%;height:480px;object-fit:cover;display:block}
+.chef-img-caption{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--charcoal);color:var(--cream);padding:1.2rem 1.8rem;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase}
+.chef-img-caption strong{display:block;font-family:'Libre Baskerville',serif;font-size:1.1rem;letter-spacing:0;margin-bottom:0.1rem;color:var(--gold)}
+.chef-tag{font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--terracota);display:flex;align-items:center;gap:0.7rem;margin-bottom:1rem}
+.chef-tag::before{content:'';width:18px;height:1px;background:var(--terracota)}
+.chef-title{font-family:'Libre Baskerville',serif;font-size:2.4rem;color:var(--dark);line-height:1.15;margin-bottom:1.5rem}
+.chef-body{font-size:0.9rem;color:var(--muted);line-height:1.95;font-weight:300}
+
+/* ── GALERÍA VIEW ── */
+.gal-intro{padding:4rem 3rem 2rem;background:var(--warm);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+.gal-filters{display:flex;gap:0.6rem;flex-wrap:wrap}
+.gf{background:var(--soft);border:1px solid rgba(196,96,58,0.15);color:var(--muted);padding:0.5rem 1.2rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;font-family:'Mulish',sans-serif}
+.gf:hover,.gf.active{background:var(--terracota);border-color:var(--terracota);color:var(--cream)}
+.gal-grid{padding:2rem 3rem 5rem;background:var(--warm);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px 220px;gap:0.6rem}
+.gi{overflow:hidden;cursor:zoom-in;position:relative}
+.gi.tall{grid-row:span 2}
+.gi.wide{grid-column:span 2}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s,filter 0.3s;display:block;filter:brightness(0.88)}
+.gi:hover img{transform:scale(1.07);filter:brightness(1)}
+.gi-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(26,20,16,0.82),transparent);padding:0.7rem 0.8rem;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,240,232,0.65);opacity:0;transition:opacity 0.3s}
+.gi:hover .gi-label{opacity:1}
+
+/* ── RESERVA VIEW ── */
+.res-split{padding:5rem 3rem;background:var(--warm);display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:start;min-height:80vh}
+.res-body{font-size:0.9rem;color:var(--muted);line-height:1.9;margin:1.5rem 0 2rem;font-weight:300}
+.res-info{display:flex;flex-direction:column;gap:0.9rem;margin-bottom:2rem}
+.res-row{display:flex;align-items:flex-start;gap:0.9rem;font-size:0.83rem;color:var(--muted)}
+.res-row strong{color:var(--dark)}
+.res-dot{width:5px;height:5px;background:var(--terracota);border-radius:50%;flex-shrink:0;margin-top:0.45rem}
+.cal-legend{display:flex;flex-wrap:wrap;gap:0.8rem;margin-bottom:2rem}
+.leg-item{display:flex;align-items:center;gap:0.4rem;font-size:0.68rem;color:var(--muted)}
+.leg-dot{width:8px;height:8px;border-radius:50%}
+.ld-a{background:#7A8C6E}.ld-o{background:#C4603A}.ld-p{background:#D4A853}.ld-s{background:var(--terracota)}
+.form-card{background:var(--cream);border:1px solid rgba(196,96,58,0.15);padding:2.5rem}
+.form-card-title{font-family:'Libre Baskerville',serif;font-size:1.5rem;color:var(--dark);margin-bottom:1.5rem}
+.cal-wrap{background:var(--soft);padding:1.2rem;margin-bottom:1rem;border:1px solid rgba(196,96,58,0.12)}
+.cal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cal-lbl{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--dark)}
+.cal-btn{background:none;border:1px solid rgba(196,96,58,0.2);color:var(--muted);width:28px;height:28px;cursor:pointer;font-size:1rem;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.cal-btn:hover{background:var(--terracota);color:var(--cream);border-color:var(--terracota)}
+.cal-wkdays{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:0.4rem}
+.cal-wkdays span{text-align:center;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:0.3rem 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cd{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:0.77rem;cursor:default;transition:all 0.14s;position:relative;font-family:'Mulish',sans-serif}
+.cd.blank,.cd.past{color:rgba(140,123,110,0.3)}
+.cd.avail{background:rgba(122,140,110,0.1);color:#5A7048;cursor:pointer;font-weight:500}
+.cd.avail:hover{background:#7A8C6E;color:#fff}
+.cd.occ{background:rgba(196,96,58,0.08);color:rgba(196,96,58,0.5);cursor:not-allowed}
+.cd.occ::after{content:'·';position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:1.2rem;line-height:1;color:var(--terracota)}
+.cd.pend{background:rgba(212,168,83,0.1);color:#A8822A;cursor:not-allowed}
+.cd.sel{background:var(--terracota)!important;color:var(--cream)!important;transform:scale(1.1);box-shadow:0 2px 8px rgba(196,96,58,0.35);font-weight:600}
+.fecha-badge{background:rgba(196,96,58,0.06);border:1px solid rgba(196,96,58,0.2);border-left:3px solid var(--terracota);padding:0.65rem 0.9rem;font-size:0.79rem;color:var(--dark);margin-bottom:1rem;display:none}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:0.8rem}
+.fg-group{display:flex;flex-direction:column;gap:0.35rem}
+.fg-group.full{grid-column:span 2}
+.fg-group label{font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.fg-group input,.fg-group select,.fg-group textarea{border:1px solid rgba(196,96,58,0.15);background:var(--warm);padding:0.68rem 0.9rem;font-size:0.81rem;font-family:'Mulish',sans-serif;color:var(--dark);outline:none;transition:border-color 0.2s}
+.fg-group input:focus,.fg-group select:focus,.fg-group textarea:focus{border-color:var(--terracota)}
+.fg-group textarea{resize:vertical;min-height:70px}
+.btn-submit{width:100%;background:var(--terracota);color:var(--cream);border:none;padding:1rem;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;font-family:'Mulish',sans-serif;margin-top:0.5rem;transition:background 0.2s}
+.btn-submit:hover{background:var(--terra-dim)}
+
+/* ── FOOTER ── */
+footer{background:var(--charcoal);padding:4rem 3rem 2rem;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem}
+.ft-logo{font-family:'Libre Baskerville',serif;font-size:1.4rem;color:var(--cream);margin-bottom:0.8rem}
+.ft-logo span{color:var(--terracota);font-style:italic}
+.ft-txt{font-size:0.77rem;color:rgba(245,240,232,0.45);line-height:1.8;max-width:230px;margin-bottom:1.5rem;font-weight:300}
+.ft-social{display:flex;gap:0.7rem}
+.soc-btn{width:34px;height:34px;background:rgba(245,240,232,0.05);border:1px solid rgba(245,240,232,0.1);display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:rgba(245,240,232,0.4);text-decoration:none;transition:all 0.2s}
+.soc-btn:hover{border-color:var(--terracota);color:var(--terracota)}
+.ft-col-title{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--terracota);margin-bottom:1.1rem}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.ft-links a{font-size:0.77rem;color:rgba(245,240,232,0.4);text-decoration:none;transition:color 0.2s;cursor:pointer}
+.ft-links a:hover{color:var(--cream)}
+.ft-bottom{background:var(--charcoal);border-top:1px solid rgba(245,240,232,0.06);padding:1.2rem 3rem;display:flex;justify-content:space-between;font-size:0.68rem;color:rgba(245,240,232,0.2)}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;background:rgba(26,20,16,0.95);z-index:1000;display:flex;align-items:center;justify-content:center;cursor:zoom-out;opacity:0;pointer-events:none;transition:opacity 0.3s}
+#lightbox.open{opacity:1;pointer-events:all}
+#lb-img{max-width:92vw;max-height:88vh;object-fit:contain;transform:scale(0.94);transition:transform 0.3s}
+#lightbox.open #lb-img{transform:scale(1)}
+#lb-close{position:absolute;top:1.5rem;right:1.5rem;color:rgba(245,240,232,0.5);font-size:1.5rem;cursor:pointer;background:none;border:none;transition:color 0.2s}
+#lb-close:hover{color:var(--terracota)}
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(10px);background:var(--charcoal);border:1px solid rgba(196,96,58,0.3);color:var(--cream);padding:0.85rem 1.8rem;font-size:0.8rem;opacity:0;pointer-events:none;transition:all 0.3s;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:rgba(122,140,110,0.5)}
+.toast.err{border-color:rgba(196,96,58,0.6)}
+
+/* RESPONSIVE */
+
+/* ── Tablet (1024px) ── */
+@media(max-width:1024px){
+  nav{padding:1.2rem 2rem}
+  nav.scrolled,nav.solid{padding:0.9rem 2rem}
+  .hero-left{padding:7rem 3rem 3rem}
+  .hero-title{font-size:3.8rem}
+  .home-intro{padding:4rem 2rem;gap:3rem}
+  .home-features{padding:3rem 2rem}
+  .home-dishes{padding:4rem 2rem}
+  .dishes-grid{gap:1rem}
+  .home-quote{padding:5rem 2rem}
+  .home-test{padding:4rem 2rem}
+  .nos-story{padding:4rem 2rem;gap:3rem}
+  .nos-chef{padding:4rem 2rem;gap:3rem}
+  .nos-values{padding:3rem 2rem}
+  .menu-intro{padding:3rem 2rem 1.5rem}
+  .menu-sections{padding:2rem 2rem 4rem}
+  .gal-intro{padding:3rem 2rem 1.5rem}
+  .gal-grid{padding:2rem 2rem 4rem;grid-template-columns:repeat(3,1fr)}
+  .res-split{padding:4rem 2rem;gap:3.5rem}
+  footer{grid-template-columns:1.4fr 1fr 1fr 1fr;padding:3rem 2rem 1.5rem;gap:2rem}
+  .ft-bottom{padding:1rem 2rem}
+}
+
+/* ── Mobile (768px) ── */
+@media(max-width:768px){
+  nav{padding:1rem 1.2rem}
+  nav.scrolled,nav.solid{padding:0.85rem 1.2rem}
+  nav ul{display:none}
+  .hamburger{display:flex}
+  .cursor,.cursor-ring{display:none}
+
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:5.5rem 1.2rem 3rem;min-height:75svh}
+  .hero-title{font-size:2.8rem}
+  .hero-sub{font-size:0.88rem;margin-bottom:2rem}
+  .hero-btns{gap:0.75rem}
+  .btn-terra,.btn-outline-light{padding:0.85rem 1.5rem;font-size:0.72rem}
+  .hero-badge{left:1.2rem;bottom:2rem}
+  .hero-right{display:none}
+  .hero-scroll{display:none}
+
+  .strip{padding:0.75rem 1.2rem;gap:1.5rem;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+
+  .home-intro{padding:2.5rem 1.2rem;grid-template-columns:1fr;gap:2rem}
+  .home-intro-img img{height:260px}
+  .home-intro-img-tag{left:0;bottom:-1rem;font-size:0.65rem;padding:0.9rem 1.2rem}
+  .home-intro-img-tag strong{font-size:1.2rem}
+  .home-intro-img{margin-bottom:1rem}
+
+  .home-features{padding:2rem 1.2rem;grid-template-columns:1fr 1fr;gap:0}
+  .hf{border-right:none;border-bottom:1px solid rgba(196,96,58,0.12);padding:1.8rem 1.2rem}
+  .hf:nth-child(odd){border-right:1px solid rgba(196,96,58,0.12)}
+  .hf:nth-last-child(-n+2){border-bottom:none}
+
+  .home-dishes{padding:2.5rem 1.2rem}
+  .home-dishes-header{flex-direction:column;align-items:flex-start}
+  .dishes-grid{grid-template-columns:1fr;gap:1.5rem}
+  .dish-card-img{height:220px}
+
+  .home-quote{padding:3.5rem 1.2rem}
+  .hq-text{font-size:1.45rem;line-height:1.45}
+
+  .home-test{padding:2.5rem 1.2rem}
+  .test-grid{grid-template-columns:1fr;gap:1rem;margin-top:2rem}
+
+  .page-header{height:220px;padding:1.5rem 1.2rem;align-items:flex-end}
+  .ph-title{font-size:2rem;line-height:1.1}
+
+  .menu-intro{padding:2.5rem 1.2rem 1.5rem;flex-direction:column;align-items:flex-start}
+  .menu-sections{padding:1.5rem 1.2rem 4rem}
+  .menu-items{grid-template-columns:1fr}
+  .menu-cats{gap:0.4rem}
+  .mc{padding:0.45rem 1rem;font-size:0.68rem}
+  .sec-title{font-size:2.1rem}
+
+  .nos-story{padding:2.5rem 1.2rem;grid-template-columns:1fr;gap:2rem}
+  .nos-mosaic{grid-template-rows:200px 200px}
+  .nos-values{padding:2rem 1.2rem;grid-template-columns:1fr}
+  .nv{border-right:none;border-bottom:1px solid rgba(196,96,58,0.1);padding:2rem 1rem}
+  .nv:last-child{border-bottom:none}
+  .nos-chef{padding:2.5rem 1.2rem;grid-template-columns:1fr;gap:2rem}
+  .chef-img img{height:280px}
+  .chef-img-caption{right:0;bottom:-1rem;left:auto}
+  .chef-title{font-size:2rem}
+
+  .gal-intro{padding:2.5rem 1.2rem 1.5rem;flex-direction:column;align-items:flex-start}
+  .gal-filters{gap:0.4rem}
+  .gf{padding:0.45rem 1rem;font-size:0.68rem}
+  .gal-grid{padding:1.5rem 1.2rem 4rem;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:0.5rem}
+  .gi.tall,.gi.wide{grid-row:span 1;grid-column:span 1}
+  .gi{height:150px}
+
+  .res-split{padding:2.5rem 1.2rem;grid-template-columns:1fr;gap:2rem}
+  .fg{grid-template-columns:1fr}
+  .fg-group.full{grid-column:span 1}
+  .form-card{padding:1.5rem 1.2rem}
+
+  footer{grid-template-columns:1fr;padding:2.5rem 1.2rem;gap:1.8rem}
+  .ft-bottom{padding:1rem 1.2rem;flex-direction:column;gap:0.4rem;text-align:center}
+}
+
+/* ── Small phones (420px) ── */
+@media(max-width:420px){
+  .hero-title{font-size:2.3rem}
+  .hero-sub{max-width:100%}
+  .hero-btns{flex-direction:column;gap:0.6rem}
+  .btn-terra,.btn-outline-light{text-align:center;width:100%}
+  .home-features{grid-template-columns:1fr}
+  .hf{border-right:none!important;border-bottom:1px solid rgba(196,96,58,0.12)!important}
+  .hf:last-child{border-bottom:none!important}
+  .sec-title{font-size:1.8rem}
+  .ph-title{font-size:1.7rem}
+  .hq-text{font-size:1.25rem}
+  .chef-title{font-size:1.7rem}
+  .nos-mosaic{grid-template-rows:160px 160px}
+  .gal-grid{grid-template-columns:1fr}
+  .gi{height:200px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo" onclick="goTo('home')">Casa <span>Raíz</span></div>
+  <ul>
+    <li><a href="#" onclick="goTo('menu')" data-view="menu">Menú</a></li>
+    <li><a href="#" onclick="goTo('nosotros')" data-view="nosotros">Nosotros</a></li>
+    <li><a href="#" onclick="goTo('galeria')" data-view="galeria">Galería</a></li>
+    <li><a href="#" onclick="goTo('reserva')" class="nav-res" data-view="reserva">Reservar mesa</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="goTo('home');toggleMenu()">Inicio</a>
+  <a href="#" onclick="goTo('menu');toggleMenu()" data-view="menu">Menú</a>
+  <a href="#" onclick="goTo('nosotros');toggleMenu()" data-view="nosotros">Nosotros</a>
+  <a href="#" onclick="goTo('galeria');toggleMenu()" data-view="galeria">Galería</a>
+  <a href="#" onclick="goTo('reserva');toggleMenu()" class="mm-res" data-view="reserva">Reservar mesa</a>
+</div>
+
+<!-- ════════ VIEW: HOME ════════ -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-left-bg"></div>
+      <div class="hero-left-content">
+        <div class="hero-eyebrow">Cocina de autor · Guadalajara</div>
+        <h1 class="hero-title">Sabores que<br>cuentan una<br><em>historia</em></h1>
+        <p class="hero-sub">Ingredientes locales, técnicas contemporáneas y el alma de la cocina mexicana en cada platillo. Una experiencia gastronómica que va más allá del paladar.</p>
+        <div class="hero-btns">
+          <button class="btn-terra" onclick="goTo('reserva')">Reservar mesa</button>
+          <button class="btn-outline-light" onclick="goTo('menu')">Ver menú</button>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-line"></div>
+        <span class="hero-badge-text">Abierto Mar–Dom · 1:00 PM – 11:00 PM</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-top">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85" alt="Platillo principal">
+      </div>
+      <div class="hero-img-bot">
+        <div class="hero-img-bot-sm">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Interior">
+        </div>
+        <div class="hero-img-bot-sm">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Platillo">
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-item">Cocina de autor</div>
+    <div class="strip-item">Ingredientes locales</div>
+    <div class="strip-item">Vinos seleccionados</div>
+    <div class="strip-item">Eventos privados</div>
+    <div class="strip-item">Menú de temporada</div>
+  </div>
+
+  <div class="home-intro">
+    <div>
+      <div class="sec-tag">Nuestra esencia</div>
+      <h2 class="sec-title">Cocina que <em>respeta</em><br>el origen</h2>
+      <p class="home-intro-body">En Casa Raíz creemos que la mejor cocina nace de la honestidad: ingredientes frescos de productores locales, recetas que rinden homenaje a la tradición y una presentación que celebra la modernidad. Cada visita es una experiencia diferente, guiada por la temporada y la inspiración del chef.</p>
+      <button class="btn-outline-dark" onclick="goTo('nosotros')">Conocer nuestra historia</button>
+    </div>
+    <div class="home-intro-img fi">
+      <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=700&q=85" alt="Restaurante">
+      <div class="home-intro-img-tag"><strong>8+</strong>Años de historia culinaria</div>
+    </div>
+  </div>
+
+  <div class="home-features">
+    <div class="hf fi" onclick="goTo('menu')">
+      <span class="hf-icon">🍽️</span>
+      <div class="hf-title">Nuestro Menú</div>
+      <div class="hf-desc">Platillos de temporada con ingredientes frescos de productores locales de Jalisco.</div>
+      <span class="hf-link">Ver menú →</span>
+    </div>
+    <div class="hf fi" onclick="goTo('nosotros')">
+      <span class="hf-icon">👨‍🍳</span>
+      <div class="hf-title">El Chef</div>
+      <div class="hf-desc">Más de 15 años de experiencia en cocina de autor mexicana e internacional.</div>
+      <span class="hf-link">Conocer más →</span>
+    </div>
+    <div class="hf fi" onclick="goTo('galeria')">
+      <span class="hf-icon">📸</span>
+      <div class="hf-title">Galería</div>
+      <div class="hf-desc">Platillos, ambiente y los momentos que hacen especial cada visita.</div>
+      <span class="hf-link">Ver galería →</span>
+    </div>
+    <div class="hf fi" onclick="goTo('reserva')">
+      <span class="hf-icon">📅</span>
+      <div class="hf-title">Reservaciones</div>
+      <div class="hf-desc">Asegura tu mesa. Grupos privados y eventos especiales disponibles.</div>
+      <span class="hf-link">Reservar →</span>
+    </div>
+  </div>
+
+  <div class="home-dishes">
+    <div class="home-dishes-header">
+      <div>
+        <div class="sec-tag">Destacados de temporada</div>
+        <h2 class="sec-title">Lo que <em>más amamos</em><br>del menú actual</h2>
+      </div>
+      <button class="btn-outline-dark" onclick="goTo('menu')">Ver menú completo</button>
+    </div>
+    <div class="dishes-grid">
+      <div class="dish-card fi">
+        <div class="dish-card-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=85" alt="Ceviche"></div>
+        <div class="dish-card-cat">Entradas</div>
+        <div class="dish-card-name">Ceviche de Callo de Hacha</div>
+        <div class="dish-card-desc">Callo fresco, aguachile verde, pepino, cebolla morada y tostadas artesanales</div>
+      </div>
+      <div class="dish-card fi">
+        <div class="dish-card-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=85" alt="Filete"></div>
+        <div class="dish-card-cat">Platos fuertes</div>
+        <div class="dish-card-name">Filete en Mole Negro</div>
+        <div class="dish-card-desc">Filete de res Angus, mole negro oaxaqueño, arroz de cilantro y frijoles negros</div>
+      </div>
+      <div class="dish-card fi">
+        <div class="dish-card-img"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700&q=85" alt="Postre"></div>
+        <div class="dish-card-cat">Postres</div>
+        <div class="dish-card-name">Tres Leches de Vainilla</div>
+        <div class="dish-card-desc">Bizcocho esponjoso, tres leches con vainilla de Papantla, merengue tostado</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-quote">
+    <p class="hq-text">"La buena cocina es honesta, <span>sencilla y deliciosa</span>"</p>
+    <span class="hq-author">— Chef Marco Villanueva, Casa Raíz</span>
+  </div>
+
+  <div class="home-test">
+    <div class="sec-tag">Lo que dicen</div>
+    <h2 class="sec-title">Experiencias <em>reales</em></h2>
+    <div class="test-grid">
+      <div class="tc fi"><div class="tc-stars">★★★★★</div><p class="tc-text">"Sin duda el mejor restaurante de Guadalajara. La presentación de los platillos es una obra de arte y el sabor no decepciona en absoluto. Regresaré pronto."</p><div class="tc-author">Carlos M.</div><div class="tc-via">Google · 2025</div></div>
+      <div class="tc fi"><div class="tc-stars">★★★★★</div><p class="tc-text">"Celebramos nuestro aniversario aquí y fue perfecto. El servicio es impecable, atento y discreto. El ceviche de callo es obligatorio, simplemente espectacular."</p><div class="tc-author">Sofía y Rodrigo</div><div class="tc-via">Google · 2025</div></div>
+      <div class="tc fi"><div class="tc-stars">★★★★★</div><p class="tc-text">"El ambiente, la comida y la atención al cliente son de primer nivel. El menú de degustación es una experiencia que todo amante de la gastronomía debe vivir."</p><div class="tc-author">Alejandra R.</div><div class="tc-via">TripAdvisor · 2025</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div><div class="ft-logo">Casa <span>Raíz</span></div><p class="ft-txt">Cocina de autor con ingredientes locales en el corazón de Guadalajara, Jalisco.</p><div class="ft-social"><a href="#" class="soc-btn">ig</a><a href="#" class="soc-btn">fb</a><a href="#" class="soc-btn">wa</a></div></div>
+    <div><div class="ft-col-title">Navegación</div><ul class="ft-links"><li><a onclick="goTo('menu')">Menú</a></li><li><a onclick="goTo('nosotros')">Nosotros</a></li><li><a onclick="goTo('galeria')">Galería</a></li><li><a onclick="goTo('reserva')">Reservaciones</a></li></ul></div>
+    <div><div class="ft-col-title">Horarios</div><ul class="ft-links"><li><a>Mar–Vie: 1pm – 11pm</a></li><li><a>Sáb–Dom: 12pm – 11pm</a></li><li><a>Lunes: Cerrado</a></li></ul></div>
+    <div><div class="ft-col-title">Contacto</div><ul class="ft-links"><li><a href="#">WhatsApp</a></li><li><a href="#">Instagram</a></li><li><a href="#">Google Maps</a></li><li><a href="#">[Dirección]</a></li></ul></div>
+  </footer>
+  <div class="ft-bottom"><span id="ftYear"></span><span>Diseño web profesional</span></div>
+</div>
+
+<!-- ════════ VIEW: MENÚ ════════ -->
+<div class="view" id="view-menu">
+  <div class="page-header">
+    <img class="ph-img" src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1400&q=80" alt="Menú">
+    <div class="ph-overlay"></div>
+    <div class="ph-content">
+      <div class="ph-tag">Temporada actual</div>
+      <h1 class="ph-title">Nuestro <em>Menú</em></h1>
+    </div>
+  </div>
+  <div class="menu-intro">
+    <div class="menu-intro-text">
+      <div class="sec-tag">Cocina de temporada</div>
+      <h2 class="sec-title">Ingredientes <em>frescos</em>,<br>sabores auténticos</h2>
+      <p>Nuestro menú cambia con las temporadas para ofrecerte siempre lo mejor del campo jalisciense. Precios incluyen IVA.</p>
+    </div>
+    <div class="menu-cats">
+      <button class="mc active" onclick="filterMenu('todos',this)">Todo</button>
+      <button class="mc" onclick="filterMenu('entradas',this)">Entradas</button>
+      <button class="mc" onclick="filterMenu('principales',this)">Platos fuertes</button>
+      <button class="mc" onclick="filterMenu('postres',this)">Postres</button>
+      <button class="mc" onclick="filterMenu('bebidas',this)">Bebidas</button>
+    </div>
+  </div>
+  <div class="menu-sections" id="menuSections">
+    <div class="menu-section" data-cat="entradas">
+      <div class="menu-section-title">Entradas</div>
+      <div class="menu-section-sub">Para comenzar</div>
+      <div class="menu-items">
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Ceviche de Callo de Hacha</div><div class="mi-desc">Callo fresco, aguachile verde, pepino, cebolla morada</div><div class="mi-tags"><span class="mi-tag">Mar y tierra</span><span class="mi-tag">Sin gluten</span></div></div><div class="mi-price">$185</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Sopa Tarasca</div><div class="mi-desc">Frijol negro, chile pasilla, crema, queso cotija, totopos</div><div class="mi-tags"><span class="mi-tag">Vegetariano</span></div></div><div class="mi-price">$120</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Tostadas de Atún</div><div class="mi-desc">Atún sellado, aguacate, ajonjolí, salsa ponzu casera</div><div class="mi-tags"><span class="mi-tag">Chef's pick</span></div></div><div class="mi-price">$165</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Esquites Gourmet</div><div class="mi-desc">Elote de temporada, mayonesa de chipotle, epazote, queso añejo</div><div class="mi-tags"><span class="mi-tag">Vegetariano</span><span class="mi-tag">Local</span></div></div><div class="mi-price">$95</div></div>
+      </div>
+    </div>
+    <div class="menu-section" data-cat="principales">
+      <div class="menu-section-title">Platos Fuertes</div>
+      <div class="menu-section-sub">El corazón del menú</div>
+      <div class="menu-items">
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Filete en Mole Negro</div><div class="mi-desc">Filete Angus 250g, mole negro oaxaqueño, arroz de cilantro, frijoles</div><div class="mi-tags"><span class="mi-tag">Chef's pick</span></div></div><div class="mi-price">$395</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Birria de Res Estofada</div><div class="mi-desc">Costilla de res 12h, consomé reducido, tortillas artesanales, cilantro</div><div class="mi-tags"><span class="mi-tag">Tradicional</span></div></div><div class="mi-price">$285</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Salmon en Pipián Verde</div><div class="mi-desc">Salmón del Pacífico, pipián de pepita, chayote, arroz jazmín</div><div class="mi-tags"><span class="mi-tag">Sin gluten</span><span class="mi-tag">Local</span></div></div><div class="mi-price">$345</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Ravioles de Huitlacoche</div><div class="mi-desc">Pasta fresca, huitlacoche, mantequilla de epazote, parmesano</div><div class="mi-tags"><span class="mi-tag">Vegetariano</span></div></div><div class="mi-price">$265</div></div>
+      </div>
+    </div>
+    <div class="menu-section" data-cat="postres">
+      <div class="menu-section-title">Postres</div>
+      <div class="menu-section-sub">El dulce final</div>
+      <div class="menu-items">
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Tres Leches de Vainilla</div><div class="mi-desc">Bizcocho esponjoso, tres leches con vainilla de Papantla, merengue</div></div><div class="mi-price">$120</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Coulant de Chocolate</div><div class="mi-desc">Pastel tibio, centro fundente de cacao 70%, helado de vainilla</div><div class="mi-tags"><span class="mi-tag">Chef's pick</span></div></div><div class="mi-price">$135</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Flan Napolitano</div><div class="mi-desc">Receta de la abuela, caramelo artesanal, nuez tostada</div><div class="mi-tags"><span class="mi-tag">Tradicional</span></div></div><div class="mi-price">$95</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Sorbete de Tamarindo</div><div class="mi-desc">Tamarindo de temporada, sal de gusano, chile piquín</div><div class="mi-tags"><span class="mi-tag">Vegano</span><span class="mi-tag">Sin gluten</span></div></div><div class="mi-price">$85</div></div>
+      </div>
+    </div>
+    <div class="menu-section" data-cat="bebidas">
+      <div class="menu-section-title">Bebidas</div>
+      <div class="menu-section-sub">Selección de la casa</div>
+      <div class="menu-items">
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Agua de Jamaica Especiada</div><div class="mi-desc">Jamaica, canela, clavo, endulzada con piloncillo</div><div class="mi-tags"><span class="mi-tag">Sin alcohol</span></div></div><div class="mi-price">$65</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Mezcal Negroni</div><div class="mi-desc">Mezcal artesanal, Campari, vermut rojo, naranja</div></div><div class="mi-price">$185</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Vino de la Casa</div><div class="mi-desc">Selección del sommelier · Copa / Botella</div></div><div class="mi-price">$120 / $480</div></div>
+        <div class="mi fi"><div class="mi-info"><div class="mi-name">Michelada Artesanal</div><div class="mi-desc">Cerveza artesanal local, clamato casero, limón, chamoy</div></div><div class="mi-price">$95</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ VIEW: NOSOTROS ════════ -->
+<div class="view" id="view-nosotros">
+  <div class="page-header">
+    <img class="ph-img" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1400&q=80" alt="Nosotros">
+    <div class="ph-overlay"></div>
+    <div class="ph-content">
+      <div class="ph-tag">Quiénes somos</div>
+      <h1 class="ph-title">Nuestra <em>historia</em></h1>
+    </div>
+  </div>
+  <div class="nos-story">
+    <div>
+      <div class="sec-tag">El origen</div>
+      <h2 class="sec-title">Raíces que dan <em>sabor</em></h2>
+      <p class="nos-body">Casa Raíz nació en 2016 con una idea sencilla: cocinar con honestidad. Usando ingredientes de los mercados y campos de Jalisco, el Chef Marco Villanueva creó un espacio donde la cocina mexicana se encuentra con la técnica contemporánea sin perder su alma.</p>
+      <p class="nos-body" style="margin-top:-1rem">Hoy, ocho años después, seguimos creyendo en lo mismo: que el mejor ingrediente es el que llega fresco del productor, que la mejor receta es la que respeta el origen, y que la mejor experiencia es la que hace sentir a alguien en casa.</p>
+      <button class="btn-outline-dark" onclick="goTo('reserva')">Visítanos</button>
+    </div>
+    <div class="nos-mosaic fi">
+      <div class="nm-main"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=85" alt="Restaurante"></div>
+      <div class="nm-sm"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="Interior"></div>
+      <div class="nm-sm"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Platillo"></div>
+    </div>
+  </div>
+  <div class="nos-values">
+    <div class="nv fi"><div class="nv-num">01</div><div class="nv-title">Ingredientes locales</div><div class="nv-body">Trabajamos directamente con productores de Jalisco y estados vecinos para garantizar frescura y apoyar la economía local.</div></div>
+    <div class="nv fi"><div class="nv-num">02</div><div class="nv-title">Cocina honesta</div><div class="nv-body">Sin trucos ni artificios. Cada platillo muestra sus ingredientes tal como son: simples, honestos y llenos de sabor.</div></div>
+    <div class="nv fi"><div class="nv-num">03</div><div class="nv-title">Experiencia memorable</div><div class="nv-body">Desde la bienvenida hasta los postres, cada detalle está pensado para que tu visita se convierta en un recuerdo.</div></div>
+  </div>
+  <div class="nos-chef">
+    <div class="chef-img fi">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&q=85" alt="Chef">
+      <div class="chef-img-caption"><strong>Chef Marco</strong>Villanueva · Casa Raíz</div>
+    </div>
+    <div>
+      <div class="chef-tag">El chef</div>
+      <h2 class="chef-title">Marco Villanueva,<br>cocinero de raíces</h2>
+      <p class="chef-body">Con formación en Ciudad de México, Madrid y una larga temporada trabajando en las cocinas de los mercados de Oaxaca, Marco regresó a Guadalajara convencido de que la mejor cocina mexicana estaba por hacerse.</p>
+      <p class="chef-body" style="margin-top:1rem">Sus platillos mezclan la técnica aprendida en Europa con los sabores que lo criaron: el frijol, el chile, el maíz. Una propuesta que lo ha llevado a ser reconocido como uno de los chefs más interesantes de la escena tapatía.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ VIEW: GALERÍA ════════ -->
+<div class="view" id="view-galeria">
+  <div class="page-header">
+    <img class="ph-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80" alt="Galería">
+    <div class="ph-overlay"></div>
+    <div class="ph-content">
+      <div class="ph-tag">Nuestra cocina</div>
+      <h1 class="ph-title">Galería de <em>momentos</em></h1>
+    </div>
+  </div>
+  <div class="gal-intro">
+    <div>
+      <div class="sec-tag">Platillos y ambiente</div>
+      <h2 class="sec-title">Con los ojos <em>también</em><br>se come</h2>
+    </div>
+    <div class="gal-filters">
+      <button class="gf active" onclick="filterGal('todos',this)">Todos</button>
+      <button class="gf" onclick="filterGal('platillos',this)">Platillos</button>
+      <button class="gf" onclick="filterGal('ambiente',this)">Ambiente</button>
+      <button class="gf" onclick="filterGal('postres',this)">Postres</button>
+    </div>
+  </div>
+  <div class="gal-grid" id="galGrid">
+    <div class="gi tall" data-cat="platillos"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=85" alt="Platillo"><div class="gi-label">Entradas</div></div>
+    <div class="gi" data-cat="ambiente"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Interior"><div class="gi-label">Interior</div></div>
+    <div class="gi" data-cat="platillos"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=85" alt="Filete"><div class="gi-label">Platos fuertes</div></div>
+    <div class="gi wide" data-cat="ambiente"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85" alt="Mesa"><div class="gi-label">Ambiente</div></div>
+    <div class="gi" data-cat="postres"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=85" alt="Postre"><div class="gi-label">Postres</div></div>
+    <div class="gi tall" data-cat="platillos"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=85" alt="Platillo"><div class="gi-label">Chef's pick</div></div>
+    <div class="gi" data-cat="postres"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80" alt="Postre 2"><div class="gi-label">Postres</div></div>
+    <div class="gi" data-cat="ambiente"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=400&q=80" alt="Exterior"><div class="gi-label">Exterior</div></div>
+    <div class="gi" data-cat="platillos"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Entrada"><div class="gi-label">Entradas</div></div>
+    <div class="gi" data-cat="ambiente"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=400&q=80" alt="Mesa"><div class="gi-label">Mesas</div></div>
+  </div>
+</div>
+
+<!-- ════════ VIEW: RESERVA ════════ -->
+<div class="view" id="view-reserva">
+  <div class="page-header">
+    <img class="ph-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=80" alt="Reserva">
+    <div class="ph-overlay"></div>
+    <div class="ph-content">
+      <div class="ph-tag">Asegura tu lugar</div>
+      <h1 class="ph-title">Reservar <em>mesa</em></h1>
+    </div>
+  </div>
+  <div class="res-split">
+    <div>
+      <div class="sec-tag">Disponibilidad</div>
+      <h2 class="sec-title">Elige tu <em>fecha</em> ideal</h2>
+      <p class="res-body">Reserva con anticipación, especialmente fines de semana. También atendemos grupos privados y celebraciones especiales.</p>
+      <div class="res-info">
+        <div class="res-row"><span class="res-dot"></span><span>📍 <strong>[Dirección del restaurante]</strong></span></div>
+        <div class="res-row"><span class="res-dot"></span><span>📞 <strong>[Teléfono]</strong></span></div>
+        <div class="res-row"><span class="res-dot"></span><span>🕐 <strong>Mar–Vie 1pm–11pm · Sáb–Dom 12pm–11pm</strong></span></div>
+        <div class="res-row"><span class="res-dot"></span><span>🚗 <strong>Estacionamiento disponible</strong></span></div>
+      </div>
+      <div class="cal-legend">
+        <div class="leg-item"><span class="leg-dot ld-a"></span>Disponible</div>
+        <div class="leg-item"><span class="leg-dot ld-o"></span>Completo</div>
+        <div class="leg-item"><span class="leg-dot ld-p"></span>Últimas mesas</div>
+        <div class="leg-item"><span class="leg-dot ld-s"></span>Tu selección</div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="cal-wrap">
+        <div class="cal-hdr">
+          <button class="cal-btn" id="prevM">&#8249;</button>
+          <span class="cal-lbl" id="calLbl"></span>
+          <button class="cal-btn" id="nextM">&#8250;</button>
+        </div>
+        <div class="cal-wkdays"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div id="fechaBadge" class="fecha-badge"></div>
+      <div class="form-card-title">Datos de reservación</div>
+      <div class="fg">
+        <div class="fg-group"><label>Nombre</label><input id="f-nombre" type="text" placeholder="Tu nombre completo"></div>
+        <div class="fg-group"><label>Teléfono / WhatsApp</label><input id="f-tel" type="tel" placeholder="33 0000 0000"></div>
+        <div class="fg-group"><label>Número de personas</label><select><option>1–2 personas</option><option>3–4 personas</option><option>5–6 personas</option><option>7+ personas</option></select></div>
+        <div class="fg-group"><label>Hora preferida</label><select><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select></div>
+        <div class="fg-group full"><label>Ocasión especial (opcional)</label><input type="text" placeholder="Ej. Aniversario, cumpleaños..."></div>
+        <div class="fg-group full"><label>Alergias o restricciones</label><textarea placeholder="Cuéntanos si hay alergias o preferencias alimentarias..."></textarea></div>
+      </div>
+      <button class="btn-submit" id="btnSubmit">Confirmar reservación</button>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox"><button id="lb-close">✕</button><img id="lb-img" src="" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Cursor personalizado ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
+  ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
+});
+document.addEventListener('mousedown', () => { cur.style.width='14px'; cur.style.height='14px'; });
+document.addEventListener('mouseup', () => { cur.style.width='10px'; cur.style.height='10px'; });
+
+// ── Año dinámico ──
+document.getElementById('ftYear').textContent = '© ' + new Date().getFullYear() + ' Casa Raíz · Guadalajara, Jalisco';
+
+// ── Navegación SPA ──
+function goTo(view) {
+  document.querySelectorAll('.view').forEach(v => {
+    v.classList.remove('active');
+    v.style.opacity = '0';
+    setTimeout(() => { if(!v.classList.contains('active')) v.style.display = 'none'; }, 450);
+  });
+  const target = document.getElementById('view-' + view);
+  if(!target) return;
+  target.style.display = 'block';
+  setTimeout(() => { target.classList.add('active'); target.style.opacity = '1'; }, 10);
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.querySelectorAll('nav ul li a[data-view], .mobile-menu a[data-view]').forEach(a => {
+    a.classList.toggle('active', a.dataset.view === view);
+  });
+  const nb = document.getElementById('navbar');
+  nb.classList.toggle('solid', view !== 'home');
+  if(view !== 'home') nb.classList.remove('scrolled');
+  setTimeout(() => {
+    target.querySelectorAll('.fi').forEach((el,i) => {
+      el.classList.remove('on');
+      setTimeout(() => el.classList.add('on'), 80 + i * 40);
+    });
+  }, 60);
+  if(view === 'reserva') renderCal();
+}
+goTo('home');
+
+// ── Navbar scroll ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if(document.getElementById('view-home').classList.contains('active'))
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Hamburger ──
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+// ── Fade-in ──
+const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('on'); }), {threshold:0.1});
+document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+// ── Lightbox ──
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
+document.addEventListener('click', e => {
+  const gi = e.target.closest('.gi');
+  if(gi){ lbImg.src = gi.querySelector('img').src; lb.classList.add('open'); document.body.style.overflow='hidden'; }
+});
+function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+lb.addEventListener('click', closeLb);
+document.getElementById('lb-close').addEventListener('click', e => { e.stopPropagation(); closeLb(); });
+
+// ── Toast ──
+function toast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 3200);
+}
+
+// ── Filtro menú ──
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.mc').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#menuSections .menu-section').forEach(s => {
+    s.style.display = cat === 'todos' || s.dataset.cat === cat ? '' : 'none';
+  });
+}
+
+// ── Filtro galería ──
+function filterGal(cat, btn) {
+  document.querySelectorAll('.gf').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#galGrid .gi').forEach(gi => {
+    gi.style.display = cat === 'todos' || gi.dataset.cat === cat ? '' : 'none';
+  });
+}
+
+// ── Calendario ──
+const OCCUPIED=[5,12,13,19,20,26,27], PENDING=[6,14,21,28];
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+let curDate=new Date(), selDay=null;
+function renderCal(){
+  const grid=document.getElementById('calGrid'), lbl=document.getElementById('calLbl');
+  const y=curDate.getFullYear(), m=curDate.getMonth();
+  lbl.textContent=MES[m]+' '+y; grid.innerHTML='';
+  const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate(), today=new Date();
+  for(let i=0;i<first;i++){const b=document.createElement('div');b.className='cd blank';grid.appendChild(b);}
+  for(let d=1;d<=days;d++){
+    const cell=document.createElement('div'); cell.className='cd'; cell.textContent=d;
+    const past=new Date(y,m,d)<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    // Lunes cerrado
+    const dow=new Date(y,m,d).getDay();
+    if(past||dow===1) cell.classList.add('past');
+    else if(OCCUPIED.includes(d)){cell.classList.add('occ');cell.title='Completamente lleno';}
+    else if(PENDING.includes(d)){cell.classList.add('pend');cell.title='Últimas mesas';}
+    else{cell.classList.add('avail');cell.addEventListener('click',()=>pickDay(d));}
+    if(selDay&&selDay.d===d&&selDay.m===m&&selDay.y===y) cell.classList.add('sel');
+    grid.appendChild(cell);
+  }
+}
+function pickDay(d){
+  selDay={d,m:curDate.getMonth(),y:curDate.getFullYear()};
+  renderCal();
+  const badge=document.getElementById('fechaBadge');
+  badge.textContent='📅 '+d+' de '+MES[selDay.m]+' '+selDay.y;
+  badge.style.display='block';
+}
+document.getElementById('prevM').addEventListener('click',()=>{
+  const t=new Date(); if(curDate.getFullYear()===t.getFullYear()&&curDate.getMonth()===t.getMonth()) return;
+  curDate.setMonth(curDate.getMonth()-1); renderCal();
+});
+document.getElementById('nextM').addEventListener('click',()=>{curDate.setMonth(curDate.getMonth()+1);renderCal();});
+
+// ── Formulario ──
+document.getElementById('btnSubmit').addEventListener('click',()=>{
+  const n=document.getElementById('f-nombre').value.trim(), t=document.getElementById('f-tel').value.trim();
+  if(!n||!t){toast('Por favor completa tu nombre y teléfono','err');return;}
+  if(!selDay){toast('Selecciona una fecha en el calendario','err');return;}
+  toast('¡Reservación confirmada! Te contactamos para confirmar detalles 🍽️','ok');
+});
+</script>
+</body>
+</html>
